@@ -1,0 +1,14 @@
+name: 02 Workflow Events
+on: 
+  push:
+  workflow_dispatch:
+  schedule:
+      - cron: '0 0 * * *' # Runs every day at midnight
+  pull_request:
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Echo Event
+              run: echo "This workflow was triggered by the ${{ github.event_name }} event."
