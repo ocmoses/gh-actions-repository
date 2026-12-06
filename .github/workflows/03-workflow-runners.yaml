@@ -1,6 +1,6 @@
 name: 03 - worklow runners
 on:
-  push:
+#   push:
   workflow_dispatch:
 
 jobs:
