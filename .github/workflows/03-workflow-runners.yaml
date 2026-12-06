@@ -1,0 +1,29 @@
+name: 03 - worklow runners
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu-echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show OS
+        run: |
+          echo "This job is running on an Ubuntu Runner"
+          echo "This job is running on ${{ runner.os }} ${{ runner.arch }}"
+
+  windows-echo:
+    runs-on: windows-latest
+    steps:
+      - name: Show OS
+        shell: bash
+        run: |
+          echo "This job is running on a Windows Runner"
+          echo "This job is running on ${{ runner.os }} ${{ runner.arch }}"
+
+  mac-echo:
+    runs-on: macos-latest
+    steps:
+      - name: Show OS
+        run: |
+          echo "This job is running on MacOS Runner"
+          echo "This job is running on ${{ runner.os }} ${{ runner.arch }}"
